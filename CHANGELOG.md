@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.4.0 — Private development
+## 0.4.0 — Initial open-source release (2026-12-31)
 - Added behavior contracts with concurrent failures, explicit success and safe-stop assertions, reference pins, and regression/improvement comparisons.
 - Added portable contract suite import/export, a reproducible five-case demo, and a dependency-free CLI.
-- Added 21 model/CLI tests (53 total) and optional browser smoke script.
+- Added 21 model/CLI tests (53 total) and Chromium smoke tests at desktop and mobile widths.
+- Released under the MIT License.
 
 ## 0.3.0 — Private development
 - Added a deterministic resilience lab with single-fault scenarios, explicit goal criteria, root blockers, and side-by-side designated backup comparisons.

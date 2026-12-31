@@ -2,7 +2,7 @@
 
 **Design AI teams before you run them.** A local-first, provider-independent toolkit for building structured AI collaboration plans, checking dependencies and permissions, simulating human approval, stress-testing failure scenarios and exporting portable instructions.
 
-**Status:** v0.4.0 private development release. Intended for evaluation and further development. License and public release are pending owner approval. No adoption metrics are claimed.
+**Status:** v0.4.0 — initial open-source release, MIT licensed. This is an early-stage project; no external adoption metrics are claimed.
 
 ## Why this project?
 
@@ -76,9 +76,9 @@ No package installation is required. Tests cover model round trips, migration, h
 - Expand interactive and accessibility testing.
 - Add a project collection, more documented examples and import/export integrations.
 - Publish reusable adapter specifications for agent frameworks.
-- Establish contribution guidelines, issue templates and release management after the owner approves the public release.
+- Expand contribution guidance, issue templates and release management.
 
 ## Author
 Elena Vyshinskaya / VYSH LAB — https://vyshlab.studio
 
-Original implementation. Not affiliated with any AI provider. License pending owner approval. Do not redistribute this private development release.
+Original implementation. Not affiliated with any AI provider. Released under the [MIT License](LICENSE). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
