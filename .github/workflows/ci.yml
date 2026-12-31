@@ -18,4 +18,22 @@ jobs:
       - run: node --check advanced.js
       - run: node --check resilience.js
       - run: node --check lab.js
-      - run: node --test core.test.js resilience.test.js
+      - run: node --check contracts.js
+      - run: node --check contract-ui.js
+      - run: node --test core.test.js resilience.test.js contracts.test.js
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            CHROME_BIN="$(command -v google-chrome)" node browser-smoke.cjs
+          else
+            npx playwright install --with-deps chromium
+            node browser-smoke.cjs
+          fi
