@@ -1,47 +1,164 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "VYSH LAB Team Studio project v2",
+  "title": "VYSH LAB Team Studio project v3",
   "type": "object",
-  "required": ["schemaVersion", "name", "goal", "language", "agents", "steps"],
+  "required": [
+    "schemaVersion",
+    "name",
+    "goal",
+    "language",
+    "agents",
+    "steps"
+  ],
   "properties": {
-    "schemaVersion": {"const": 2},
-    "name": {"type": "string", "maxLength": 10000},
-    "goal": {"type": "string", "maxLength": 10000},
-    "language": {"enum": ["en", "ru"]},
-    "agents": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/agent"}},
-    "steps": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/step"}}
+    "schemaVersion": {
+      "const": 3
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "goal": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "language": {
+      "enum": [
+        "en",
+        "ru"
+      ]
+    },
+    "agents": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
   },
   "$defs": {
-    "id": {"type": "string", "minLength": 1, "maxLength": 120},
-    "text": {"type": "string", "maxLength": 10000},
-    "capabilities": {"type": "array", "maxItems": 5, "uniqueItems": true, "items": {"enum": ["network", "files", "code", "communication", "personalData"]}},
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "network",
+          "files",
+          "code",
+          "communication",
+          "personalData"
+        ]
+      }
+    },
     "agent": {
       "type": "object",
-      "required": ["id", "name", "role", "mission", "inputs", "outputs", "rules", "managerId", "allow", "deny"],
+      "required": [
+        "id",
+        "name",
+        "role",
+        "mission",
+        "inputs",
+        "outputs",
+        "rules",
+        "managerId",
+        "allow",
+        "deny"
+      ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "name": {"$ref": "#/$defs/text"},
-        "role": {"$ref": "#/$defs/text"},
-        "mission": {"$ref": "#/$defs/text"},
-        "inputs": {"$ref": "#/$defs/text"},
-        "outputs": {"$ref": "#/$defs/text"},
-        "rules": {"$ref": "#/$defs/text"},
-        "managerId": {"type": "string", "maxLength": 120},
-        "allow": {"$ref": "#/$defs/capabilities"},
-        "deny": {"$ref": "#/$defs/capabilities"}
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "mission": {
+          "$ref": "#/$defs/text"
+        },
+        "inputs": {
+          "$ref": "#/$defs/text"
+        },
+        "outputs": {
+          "$ref": "#/$defs/text"
+        },
+        "rules": {
+          "$ref": "#/$defs/text"
+        },
+        "managerId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "allow": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "deny": {
+          "$ref": "#/$defs/capabilities"
+        }
       }
     },
     "step": {
       "type": "object",
-      "required": ["id", "title", "agentId", "instruction", "dependsOn", "requires", "approval"],
+      "required": [
+        "id",
+        "title",
+        "agentId",
+        "instruction",
+        "dependsOn",
+        "requires",
+        "approval",
+        "backupAgentId"
+      ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "title": {"$ref": "#/$defs/text"},
-        "agentId": {"type": "string", "maxLength": 120},
-        "instruction": {"$ref": "#/$defs/text"},
-        "dependsOn": {"type": "array", "maxItems": 200, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
-        "requires": {"$ref": "#/$defs/capabilities"},
-        "approval": {"type": "boolean"}
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "agentId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "instruction": {
+          "$ref": "#/$defs/text"
+        },
+        "dependsOn": {
+          "type": "array",
+          "maxItems": 200,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "requires": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "approval": {
+          "type": "boolean"
+        },
+        "backupAgentId": {
+          "type": "string",
+          "maxLength": 120
+        }
       }
     }
   }

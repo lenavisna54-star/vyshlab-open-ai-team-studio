@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — Private development
+- Added a deterministic resilience lab with single-fault scenarios, explicit goal criteria, root blockers, and side-by-side designated backup comparisons.
+- Project schema v3 adds optional-in-use backup assignment; v1/v2 projects migrate.
+- Added bilingual demo and JSON report export.
+- Added 14 automated tests (32 total).
+
 ## 0.2.0 — development release
 - Added reporting relationships, hierarchy validation, and structured capability declarations.
 - Added dependency-layer visualization and explicit prerequisites for parallel work.

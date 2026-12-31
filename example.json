@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Creative AI team",
   "goal": "Deliver a verifiable result that meets the user brief.",
   "language": "en",
@@ -97,7 +97,8 @@
       "instruction": "Plan priorities, coordinate dependencies, verify delivery.",
       "approval": false,
       "requires": [],
-      "dependsOn": []
+      "dependsOn": [],
+      "backupAgentId": ""
     },
     {
       "id": "6641a3f7-6e2c-430c-9dce-6c70a928473c",
@@ -108,7 +109,8 @@
       "requires": [],
       "dependsOn": [
         "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
-      ]
+      ],
+      "backupAgentId": ""
     },
     {
       "id": "2c8acecf-f981-4774-9e17-9c59d0903900",
@@ -119,7 +121,8 @@
       "requires": [],
       "dependsOn": [
         "6641a3f7-6e2c-430c-9dce-6c70a928473c"
-      ]
+      ],
+      "backupAgentId": ""
     },
     {
       "id": "07bbe924-a811-4e6d-8f94-5acbf622c4c7",
@@ -130,7 +133,8 @@
       "requires": [],
       "dependsOn": [
         "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
-      ]
+      ],
+      "backupAgentId": ""
     },
     {
       "id": "b30f5837-87ac-469f-a99d-93128c87ae52",
@@ -142,7 +146,8 @@
       "dependsOn": [
         "2c8acecf-f981-4774-9e17-9c59d0903900",
         "07bbe924-a811-4e6d-8f94-5acbf622c4c7"
-      ]
+      ],
+      "backupAgentId": ""
     },
     {
       "id": "f2149933-c770-4335-98c2-6319ceff9ca3",
@@ -153,7 +158,8 @@
       "requires": [],
       "dependsOn": [
         "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
-      ]
+      ],
+      "backupAgentId": ""
     },
     {
       "id": "a9d5500c-bdb2-45f4-999a-180d87cecdfd",
@@ -165,7 +171,8 @@
       "dependsOn": [
         "b30f5837-87ac-469f-a99d-93128c87ae52",
         "f2149933-c770-4335-98c2-6319ceff9ca3"
-      ]
+      ],
+      "backupAgentId": ""
     }
   ]
 }
