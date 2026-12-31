@@ -1,0 +1,11 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const C=require('./core.js');
+test('templates validate and round trip',()=>{for(const k of ['studio','lesson','software'])for(const l of ['ru','en']){const p=C.template(k,l);assert.deepEqual(C.validate(p).errors,[]);assert.deepEqual(C.parse(JSON.stringify(p)),p)}});
+test('empty project has blocking errors',()=>{assert.ok(C.validate(C.empty()).errors.length>=2)});
+test('cycle is detected',()=>{const p=C.template('lesson');p.steps[0].dependsOn=[p.steps[2].id];assert.ok(C.validate(p).errors.some(x=>x.code==='cycle'))});
+test('invalid assignee and dependency are detected',()=>{const p=C.template('lesson');p.steps[0].agentId='gone';p.steps[1].dependsOn=['gone'];const errors=C.validate(p).errors.map(x=>x.code);assert.ok(errors.includes('assignment'));assert.ok(errors.includes('dependency'))});
+test('topological order respects dependencies',()=>{const p=C.template('software');const reversed=p.steps.slice().reverse();assert.deepEqual(C.topological(reversed).map(s=>s.id),p.steps.map(s=>s.id))});
+test('duplicate IDs detected',()=>{const p=C.template('lesson');p.agents[1].id=p.agents[0].id;p.steps[1].id=p.steps[0].id;assert.ok(C.validate(p).errors.some(x=>x.code==='duplicateAgentId'));assert.ok(C.validate(p).errors.some(x=>x.code==='duplicateStepId'))});
+test('malformed imports rejected',()=>{assert.throws(()=>C.parse('{}'));assert.throws(()=>C.parse({schemaVersion:1,agents:[null],steps:[]}));assert.throws(()=>C.parse({schemaVersion:1,agents:new Array(201).fill({}),steps:[]}))});
+test('exports contain roles and dependencies',()=>{const p=C.template('software','en');const md=C.markdown(p);assert.match(md,/Developer/);assert.match(md,/Depends on/);assert.match(C.instructions(p),/^# AGENTS\.md/)});
+test('RU headings',()=>{assert.match(C.markdown(C.template('lesson','ru')),/Рабочий процесс/)});
+test('individual agent prompt includes assigned task',()=>{const p=C.template('software');const a=p.agents[0];assert.match(C.agentPrompt(p,a.id),/Assigned tasks/);assert.match(C.agentPrompt(p,a.id),/Shared goal/);assert.throws(()=>C.agentPrompt(p,'unknown'))});

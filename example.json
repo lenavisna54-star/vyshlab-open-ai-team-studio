@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "name": "Learning project",
+  "goal": "Deliver a verifiable result that meets the user brief.",
+  "language": "en",
+  "agents": [
+    {
+      "id": "352d48ab-d83e-4079-a13f-a4a8a5305d49",
+      "name": "Planner",
+      "role": "Learning designer",
+      "mission": "Define learning outcomes and audience.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty."
+    },
+    {
+      "id": "227f8ae7-110e-485a-accb-021d37f3f252",
+      "name": "Creator",
+      "role": "Content specialist",
+      "mission": "Develop accurate exercises and examples.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty."
+    },
+    {
+      "id": "6f2caf79-c5bb-48bd-a578-e89add72caec",
+      "name": "Reviewer",
+      "role": "Quality reviewer",
+      "mission": "Check age appropriateness and accuracy.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty."
+    }
+  ],
+  "steps": [
+    {
+      "id": "084f8780-d531-490b-99b9-a616b2abfd4e",
+      "title": "Learning designer",
+      "agentId": "352d48ab-d83e-4079-a13f-a4a8a5305d49",
+      "instruction": "Define learning outcomes and audience.",
+      "dependsOn": []
+    },
+    {
+      "id": "1a4d77bf-d55d-43c0-86c9-79cc64dcc5ab",
+      "title": "Content specialist",
+      "agentId": "227f8ae7-110e-485a-accb-021d37f3f252",
+      "instruction": "Develop accurate exercises and examples.",
+      "dependsOn": [
+        "084f8780-d531-490b-99b9-a616b2abfd4e"
+      ]
+    },
+    {
+      "id": "13b9d91a-5cde-49a0-bfc2-5bf3c3cae0db",
+      "title": "Quality reviewer",
+      "agentId": "6f2caf79-c5bb-48bd-a578-e89add72caec",
+      "instruction": "Check age appropriateness and accuracy.",
+      "dependsOn": [
+        "1a4d77bf-d55d-43c0-86c9-79cc64dcc5ab"
+      ]
+    }
+  ]
+}
