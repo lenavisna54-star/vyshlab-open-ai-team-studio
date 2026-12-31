@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.2.0 — development release
+- Added reporting relationships, hierarchy validation, and structured capability declarations.
+- Added dependency-layer visualization and explicit prerequisites for parallel work.
+- Added human approval gates, deterministic dry-run simulation, rejection and downstream blocking.
+- Added per-role prompt packs and v2 JSON schema with automatic v1 migration.
+- Expanded automated tests for structural conflicts, ordering, approval and migration.
+
+Known limitations: no live AI execution; no semantic analysis of free-text rules; simulation does not generate real work outputs. Browser rendering still requires independent manual verification.
+
+## 0.1.0 — initial development release
+- Agent editor, workflow steps, basic validation, templates, bilingual interface, local saving and portable exports.

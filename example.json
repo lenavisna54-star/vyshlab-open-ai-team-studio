@@ -1,61 +1,170 @@
 {
-  "schemaVersion": 1,
-  "name": "Learning project",
+  "schemaVersion": 2,
+  "name": "Creative AI team",
   "goal": "Deliver a verifiable result that meets the user brief.",
   "language": "en",
   "agents": [
     {
-      "id": "352d48ab-d83e-4079-a13f-a4a8a5305d49",
-      "name": "Planner",
+      "id": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "name": "Dobby",
+      "role": "Operations coordinator",
+      "mission": "Plan priorities, coordinate dependencies, verify delivery.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "",
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "052773f5-2f5c-4733-815a-92db48e12567",
+      "name": "Alice",
+      "role": "Marketing strategist",
+      "mission": "Define audience, positioning and campaign goals.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "1aaea4b1-4058-45da-b150-58fb91f6395f",
+      "name": "Sofi",
+      "role": "Content designer",
+      "mission": "Create original, audience-appropriate content briefs.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "123f054b-02ed-4224-af18-dcc4a7bfd3c6",
+      "name": "Code",
+      "role": "Software developer",
+      "mission": "Build and test accessible, maintainable solutions.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "2a4de885-d4e7-4c27-8e5d-066343f7dfcd",
+      "name": "Alex",
+      "role": "Analyst",
+      "mission": "Interpret confirmed data and measure outcomes.",
+      "inputs": "Brief and verified materials",
+      "outputs": "Verifiable deliverable",
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
+    },
+    {
+      "id": "339d8973-ab68-40b8-ba93-b55ef9cd8b44",
+      "name": "Emma",
       "role": "Learning designer",
-      "mission": "Define learning outcomes and audience.",
+      "mission": "Design clear learning activities and success criteria.",
       "inputs": "Brief and verified materials",
       "outputs": "Verifiable deliverable",
-      "rules": "Do not fabricate facts; flag uncertainty."
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
     },
     {
-      "id": "227f8ae7-110e-485a-accb-021d37f3f252",
-      "name": "Creator",
-      "role": "Content specialist",
-      "mission": "Develop accurate exercises and examples.",
+      "id": "c46910b7-962f-4230-8541-dde5b672c01f",
+      "name": "Mia",
+      "role": "UX assistant",
+      "mission": "Check usability, clarity and accessibility.",
       "inputs": "Brief and verified materials",
       "outputs": "Verifiable deliverable",
-      "rules": "Do not fabricate facts; flag uncertainty."
-    },
-    {
-      "id": "6f2caf79-c5bb-48bd-a578-e89add72caec",
-      "name": "Reviewer",
-      "role": "Quality reviewer",
-      "mission": "Check age appropriateness and accuracy.",
-      "inputs": "Brief and verified materials",
-      "outputs": "Verifiable deliverable",
-      "rules": "Do not fabricate facts; flag uncertainty."
+      "rules": "Do not fabricate facts; flag uncertainty.",
+      "managerId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "allow": [],
+      "deny": []
     }
   ],
   "steps": [
     {
-      "id": "084f8780-d531-490b-99b9-a616b2abfd4e",
-      "title": "Learning designer",
-      "agentId": "352d48ab-d83e-4079-a13f-a4a8a5305d49",
-      "instruction": "Define learning outcomes and audience.",
+      "id": "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac",
+      "title": "Operations coordinator",
+      "agentId": "7bf88e26-217a-4775-a340-29c8e58ca5b4",
+      "instruction": "Plan priorities, coordinate dependencies, verify delivery.",
+      "approval": false,
+      "requires": [],
       "dependsOn": []
     },
     {
-      "id": "1a4d77bf-d55d-43c0-86c9-79cc64dcc5ab",
-      "title": "Content specialist",
-      "agentId": "227f8ae7-110e-485a-accb-021d37f3f252",
-      "instruction": "Develop accurate exercises and examples.",
+      "id": "6641a3f7-6e2c-430c-9dce-6c70a928473c",
+      "title": "Marketing strategist",
+      "agentId": "052773f5-2f5c-4733-815a-92db48e12567",
+      "instruction": "Define audience, positioning and campaign goals.",
+      "approval": false,
+      "requires": [],
       "dependsOn": [
-        "084f8780-d531-490b-99b9-a616b2abfd4e"
+        "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
       ]
     },
     {
-      "id": "13b9d91a-5cde-49a0-bfc2-5bf3c3cae0db",
-      "title": "Quality reviewer",
-      "agentId": "6f2caf79-c5bb-48bd-a578-e89add72caec",
-      "instruction": "Check age appropriateness and accuracy.",
+      "id": "2c8acecf-f981-4774-9e17-9c59d0903900",
+      "title": "Content designer",
+      "agentId": "1aaea4b1-4058-45da-b150-58fb91f6395f",
+      "instruction": "Create original, audience-appropriate content briefs.",
+      "approval": false,
+      "requires": [],
       "dependsOn": [
-        "1a4d77bf-d55d-43c0-86c9-79cc64dcc5ab"
+        "6641a3f7-6e2c-430c-9dce-6c70a928473c"
+      ]
+    },
+    {
+      "id": "07bbe924-a811-4e6d-8f94-5acbf622c4c7",
+      "title": "Software developer",
+      "agentId": "123f054b-02ed-4224-af18-dcc4a7bfd3c6",
+      "instruction": "Build and test accessible, maintainable solutions.",
+      "approval": false,
+      "requires": [],
+      "dependsOn": [
+        "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
+      ]
+    },
+    {
+      "id": "b30f5837-87ac-469f-a99d-93128c87ae52",
+      "title": "Analyst",
+      "agentId": "2a4de885-d4e7-4c27-8e5d-066343f7dfcd",
+      "instruction": "Interpret confirmed data and measure outcomes.",
+      "approval": false,
+      "requires": [],
+      "dependsOn": [
+        "2c8acecf-f981-4774-9e17-9c59d0903900",
+        "07bbe924-a811-4e6d-8f94-5acbf622c4c7"
+      ]
+    },
+    {
+      "id": "f2149933-c770-4335-98c2-6319ceff9ca3",
+      "title": "Learning designer",
+      "agentId": "339d8973-ab68-40b8-ba93-b55ef9cd8b44",
+      "instruction": "Design clear learning activities and success criteria.",
+      "approval": false,
+      "requires": [],
+      "dependsOn": [
+        "2b8bc5d2-cc03-485c-9d9c-3c5d07d810ac"
+      ]
+    },
+    {
+      "id": "a9d5500c-bdb2-45f4-999a-180d87cecdfd",
+      "title": "UX assistant",
+      "agentId": "c46910b7-962f-4230-8541-dde5b672c01f",
+      "instruction": "Check usability, clarity and accessibility.",
+      "approval": true,
+      "requires": [],
+      "dependsOn": [
+        "b30f5837-87ac-469f-a99d-93128c87ae52",
+        "f2149933-c770-4335-98c2-6319ceff9ca3"
       ]
     }
   ]
