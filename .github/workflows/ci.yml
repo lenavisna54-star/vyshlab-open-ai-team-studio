@@ -9,11 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - run: node --check core.js
       - run: node --check app.js
       - run: node --check advanced.js
-      - run: node --test core.test.js
+      - run: node --check resilience.js
+      - run: node --check lab.js
+      - run: node --test core.test.js resilience.test.js
