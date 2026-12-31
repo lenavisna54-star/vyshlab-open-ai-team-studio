@@ -29,7 +29,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.reload();await page.locator('[data-tab=contracts]').click();assert.deepEqual(await result(),['6','0','0','0','0','0']);
     await page.locator('#lang').click();assert.match(await page.locator('#pane h2').innerText(),/Контракты поведения/);
     await page.locator('[data-tab=lab]').click();await page.locator('.lab-metrics').waitFor();assert.equal(await page.locator('.lab-metrics strong').first().innerText(),'10');
-    await page.locator('[data-tab=contracts]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    await page.locator('[data-tab=contracts]').click();const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,wider:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1&&!el.closest('.lab-scroll')).slice(0,15).map(el=>({tag:el.tagName,cls:String(el.className),right:Math.round(el.getBoundingClientRect().right)}))}));assert.ok(overflow.documentWidth<=overflow.viewport+1,JSON.stringify(overflow));
     assert.deepEqual(errors,[]);console.log('PASS UI smoke: '+width+'px');
    }finally{await context.close()}
   }
