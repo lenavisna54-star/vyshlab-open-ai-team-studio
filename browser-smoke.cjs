@@ -1,0 +1,37 @@
+/* Optional UI smoke test. Run with Playwright installed. */
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url'),fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});
+ try{
+  for(const width of [1280,390]){
+   const context=await browser.newContext({viewport:{width,height:850},locale:'en-US',acceptDownloads:true});
+   try{
+    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+    await page.locator('[data-tab=contracts]').click();await page.locator('#contractDemo').click();
+    await page.locator('[data-contract-id=failover]').waitFor();
+    const result=()=>page.locator('.contract-metrics strong').allTextContents();
+    assert.deepEqual(await result(),['4','1','0','1','0','0']);
+    await page.locator('[data-tab=flow]').click();
+    await page.locator('[data-step=build] .policy-panel select').selectOption('a1');
+    await page.locator('[data-tab=contracts]').click();
+    assert.deepEqual(await result(),['5','0','0','0','0','0']);
+    await page.locator('#newContract').click();
+    await page.locator('#contractName').fill('Double outage');
+    await page.locator('#addFault').click();await page.locator('[data-cfault="0"]').selectOption(JSON.stringify({type:'agent',id:'a0'}));
+    await page.locator('#addFault').click();await page.locator('[data-cfault="1"]').selectOption(JSON.stringify({type:'agent',id:'a1'}));
+    await page.locator('[data-cstep="0"]').selectOption('release');
+    await page.locator('[data-cexpect="0"]').selectOption('notComplete');
+    await page.locator('#saveContract').click();assert.deepEqual(await result(),['6','0','0','0','0','0']);
+    const downloadPromise=page.waitForEvent('download');await page.locator('#contractExport').click();const download=await downloadPromise;
+    assert.equal(download.suggestedFilename(),'team-behavior-contracts.json');assert.equal(JSON.parse(fs.readFileSync(await download.path(),'utf8')).cases.length,6);
+    await page.reload();await page.locator('[data-tab=contracts]').click();assert.deepEqual(await result(),['6','0','0','0','0','0']);
+    await page.locator('#lang').click();assert.match(await page.locator('#pane h2').innerText(),/Контракты поведения/);
+    await page.locator('[data-tab=lab]').click();await page.locator('.lab-metrics').waitFor();assert.equal(await page.locator('.lab-metrics strong').first().innerText(),'10');
+    await page.locator('[data-tab=contracts]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    assert.deepEqual(errors,[]);console.log('PASS UI smoke: '+width+'px');
+   }finally{await context.close()}
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

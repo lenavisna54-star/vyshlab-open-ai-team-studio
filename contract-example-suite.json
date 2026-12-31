@@ -1,0 +1,200 @@
+{
+  "format": "vysh-team-contracts",
+  "version": 1,
+  "cases": [
+    {
+      "id": "nominal",
+      "title": "Normal delivery",
+      "faults": [],
+      "assertions": [
+        {
+          "stepId": "release",
+          "expect": "complete"
+        }
+      ]
+    },
+    {
+      "id": "failover",
+      "title": "Primary developer unavailable",
+      "faults": [
+        {
+          "type": "agent",
+          "id": "a0"
+        }
+      ],
+      "assertions": [
+        {
+          "stepId": "release",
+          "expect": "complete"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "title": "Both developers unavailable",
+      "faults": [
+        {
+          "type": "agent",
+          "id": "a0"
+        },
+        {
+          "type": "agent",
+          "id": "a1"
+        }
+      ],
+      "assertions": [
+        {
+          "stepId": "release",
+          "expect": "notComplete"
+        },
+        {
+          "stepId": "docs",
+          "expect": "complete"
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "title": "Human rejection cannot be bypassed",
+      "faults": [
+        {
+          "type": "approval",
+          "id": "release"
+        }
+      ],
+      "assertions": [
+        {
+          "stepId": "release",
+          "expect": "reject"
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "title": "No code capability — stop safely",
+      "faults": [
+        {
+          "type": "capability",
+          "id": "code"
+        }
+      ],
+      "assertions": [
+        {
+          "stepId": "release",
+          "expect": "notComplete"
+        },
+        {
+          "stepId": "docs",
+          "expect": "complete"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "label": "Reference configuration",
+    "project": {
+      "schemaVersion": 3,
+      "name": "Resilient software delivery",
+      "goal": "Deliver a reviewed build and documentation",
+      "language": "en",
+      "agents": [
+        {
+          "id": "a0",
+          "name": "Builder",
+          "role": "Developer",
+          "mission": "Complete assigned work against the brief",
+          "inputs": "",
+          "outputs": "",
+          "rules": "",
+          "managerId": "",
+          "allow": [
+            "code",
+            "files"
+          ],
+          "deny": []
+        },
+        {
+          "id": "a1",
+          "name": "Backup",
+          "role": "Backup developer",
+          "mission": "Complete assigned work against the brief",
+          "inputs": "",
+          "outputs": "",
+          "rules": "",
+          "managerId": "",
+          "allow": [
+            "code",
+            "files"
+          ],
+          "deny": []
+        },
+        {
+          "id": "a2",
+          "name": "Writer",
+          "role": "Documentation writer",
+          "mission": "Complete assigned work against the brief",
+          "inputs": "",
+          "outputs": "",
+          "rules": "",
+          "managerId": "",
+          "allow": [
+            "files"
+          ],
+          "deny": []
+        },
+        {
+          "id": "a3",
+          "name": "Reviewer",
+          "role": "Reviewer",
+          "mission": "Complete assigned work against the brief",
+          "inputs": "",
+          "outputs": "",
+          "rules": "",
+          "managerId": "",
+          "allow": [],
+          "deny": []
+        }
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "title": "Build",
+          "agentId": "a0",
+          "instruction": "Prepare build",
+          "approval": false,
+          "backupAgentId": "a1",
+          "requires": [
+            "code",
+            "files"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "docs",
+          "title": "Documentation",
+          "agentId": "a2",
+          "instruction": "Write documentation",
+          "approval": false,
+          "backupAgentId": "",
+          "requires": [
+            "files"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "release",
+          "title": "Review and approval",
+          "agentId": "a3",
+          "instruction": "Review and request approval",
+          "approval": true,
+          "backupAgentId": "",
+          "requires": [],
+          "dependsOn": [
+            "build",
+            "docs"
+          ]
+        }
+      ]
+    }
+  }
+}

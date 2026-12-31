@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — Private development
+- Added behavior contracts with concurrent failures, explicit success and safe-stop assertions, reference pins, and regression/improvement comparisons.
+- Added portable contract suite import/export, a reproducible five-case demo, and a dependency-free CLI.
+- Added 21 model/CLI tests (53 total) and optional browser smoke script.
+
 ## 0.3.0 — Private development
 - Added a deterministic resilience lab with single-fault scenarios, explicit goal criteria, root blockers, and side-by-side designated backup comparisons.
 - Project schema v3 adds optional-in-use backup assignment; v1/v2 projects migrate.

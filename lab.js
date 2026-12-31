@@ -34,4 +34,3 @@ function renderLab(){
  $('labReport').onclick=()=>{const payload={...report,projectName:p.name,project:JSON.parse(JSON.stringify(p))};const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'}));link.download='team-resilience-report.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
 }
 function bindDemo(){$('labDemo').onclick=async()=>{if((p.agents.length||p.steps.length||p.name||p.goal)&&!await confirmAction('replaceTitle','replaceText'))return;changeProject(demo(language));activeTab='lab';labTarget='';labCached=null;labCase=-1;render()}}
-boot();
