@@ -20,7 +20,10 @@ jobs:
       - run: node --check lab.js
       - run: node --check contracts.js
       - run: node --check contract-ui.js
-      - run: node --test core.test.js resilience.test.js contracts.test.js
+      - run: node --check review.js
+      - run: node --check review-ui.js
+      - run: node --check review-changes.cjs
+      - run: node --test core.test.js resilience.test.js contracts.test.js review.test.js
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 7

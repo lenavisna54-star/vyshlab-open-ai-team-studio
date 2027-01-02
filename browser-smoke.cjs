@@ -13,10 +13,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.locator('[data-contract-id=failover]').waitFor();
     const result=()=>page.locator('.contract-metrics strong').allTextContents();
     assert.deepEqual(await result(),['4','1','0','1','0','0']);
+    await page.locator('[data-tab=review]').click();
+    assert.match(await page.locator('.review-warning h3').innerText(),/Human review required/);
+    assert.equal(await page.locator('[data-review-code=backupRemoved]').count(),1);
+    assert.deepEqual(await page.locator('.review-metrics strong').allTextContents(),['1','1','2','4/5','1','5']);
+    await page.locator('#reviewFilter').selectOption('flags');assert.equal(await page.locator('[data-review-code=backupRemoved]').count(),1);
+    const reviewDownload=page.waitForEvent('download');await page.locator('#reviewExport').click();const reviewFile=await reviewDownload;
+    assert.equal(reviewFile.suggestedFilename(),'team-architecture-review.json');assert.equal(JSON.parse(fs.readFileSync(await reviewFile.path(),'utf8')).summary.reviewFlags,1);
     await page.locator('[data-tab=flow]').click();
     await page.locator('[data-step=build] .policy-panel select').selectOption('a1');
     await page.locator('[data-tab=contracts]').click();
     assert.deepEqual(await result(),['5','0','0','0','0','0']);
+    await page.locator('[data-tab=review]').click();assert.match(await page.locator('.review-warning h3').innerText(),/No structural changes detected/);
+    await page.locator('[data-tab=contracts]').click();
     await page.locator('#newContract').click();
     await page.locator('#contractName').fill('Double outage');
     await page.locator('#addFault').click();await page.locator('[data-cfault="0"]').selectOption(JSON.stringify({type:'agent',id:'a0'}));
@@ -28,8 +37,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     assert.equal(download.suggestedFilename(),'team-behavior-contracts.json');assert.equal(JSON.parse(fs.readFileSync(await download.path(),'utf8')).cases.length,6);
     await page.reload();await page.locator('[data-tab=contracts]').click();assert.deepEqual(await result(),['6','0','0','0','0','0']);
     await page.locator('#lang').click();assert.match(await page.locator('#pane h2').innerText(),/Контракты поведения/);
+    await page.locator('[data-tab=review]').click();assert.match(await page.locator('#pane h2').innerText(),/Ревизия изменений архитектуры/);
+    assert.match(await page.locator('.review-warning h3').innerText(),/Структурные изменения не обнаружены/);
     await page.locator('[data-tab=lab]').click();await page.locator('.lab-metrics').waitFor();assert.equal(await page.locator('.lab-metrics strong').first().innerText(),'10');
-    await page.locator('[data-tab=contracts]').click();const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,wider:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1&&!el.closest('.lab-scroll')).slice(0,15).map(el=>({tag:el.tagName,cls:String(el.className),right:Math.round(el.getBoundingClientRect().right)}))}));assert.ok(overflow.documentWidth<=overflow.viewport+1,JSON.stringify(overflow));
+    await page.locator('[data-tab=review]').click();const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,wider:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1&&!el.closest('.lab-scroll')).slice(0,15).map(el=>({tag:el.tagName,cls:String(el.className),right:Math.round(el.getBoundingClientRect().right)}))}));assert.ok(overflow.documentWidth<=overflow.viewport+1,JSON.stringify(overflow));
     assert.deepEqual(errors,[]);console.log('PASS UI smoke: '+width+'px');
    }finally{await context.close()}
   }
