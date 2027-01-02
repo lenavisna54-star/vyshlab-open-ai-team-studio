@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — Architecture change review
+- Added structural revision review with human-review flags for approval, permission, assignment, backup, and dependency changes.
+- Added conservative impact tracing across both revision graphs, linked contract outcomes, bilingual interface, and JSON review export.
+- Added dependency-free review CLI and 18 automated tests (71 total); expanded browser smoke tests.
+- Preserved v3 project and v1 contract suite compatibility. Structural review does not certify security or interpret prompt semantics.
+
 ## 0.4.0 — Initial open-source release (2026-12-31)
 - Added behavior contracts with concurrent failures, explicit success and safe-stop assertions, reference pins, and regression/improvement comparisons.
 - Added portable contract suite import/export, a reproducible five-case demo, and a dependency-free CLI.
