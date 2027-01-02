@@ -43,8 +43,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.locator('[data-tab=audit]').click();assert.match(await page.locator('#pane h2').innerText(),/Аудитор пробелов/);
     await page.locator('#lang').click();assert.match(await page.locator('#pane h2').innerText(),/Contract gap auditor/);
     assert.deepEqual(await page.locator('.audit-metrics strong').allTextContents(),['7','2','0','2','1/1','34']);
-    await page.locator('[data-audit-rule=backupRecovery] [data-audit-add]').click();await page.locator('#confirmDialog button[value=cancel]').click();assert.equal(await page.locator('.audit-metrics strong').first().innerText(),'7');
+    await page.locator('[data-audit-rule=backupRecovery] [data-audit-add]').click();await page.locator('#confirmDialog button[value=cancel]').click();await page.locator('#confirmDialog').waitFor({state:'hidden'});assert.equal(await page.locator('.audit-metrics strong').first().innerText(),'7');
     await page.locator('[data-audit-rule=backupRecovery] [data-audit-add]').click();await page.locator('#confirmDialog button[value=confirm]').click();
+    await page.waitForFunction(()=>document.querySelector('.audit-metrics strong')?.textContent==='6');
     assert.deepEqual(await page.locator('.audit-metrics strong').allTextContents(),['6','3','0','2','1/1','33']);
     await page.locator('#auditFilter').selectOption('covered');assert.equal(await page.locator('[data-audit-rule=backupRecovery]').count(),1);assert.equal(await page.locator('[data-audit-add]').count(),0);
     const auditDownload=page.waitForEvent('download');await page.locator('#auditExport').click();const auditFile=await auditDownload;
