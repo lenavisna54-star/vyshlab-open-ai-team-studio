@@ -23,7 +23,10 @@ jobs:
       - run: node --check review.js
       - run: node --check review-ui.js
       - run: node --check review-changes.cjs
-      - run: node --test core.test.js resilience.test.js contracts.test.js review.test.js
+      - run: node --check audit.js
+      - run: node --check audit-ui.js
+      - run: node --check audit-contracts.cjs
+      - run: node --test core.test.js resilience.test.js contracts.test.js review.test.js audit.test.js
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 7

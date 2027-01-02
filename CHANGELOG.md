@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — Contract gap auditor
+- Added deterministic contract hypotheses for nominal goals, approval rejection, backup recovery, simultaneous executor outage, capability loss, and downstream blocking.
+- Added exact coverage and conflict detection, design observations, bilingual auditor, explicit opt-in contract adoption, and JSON report/CLI.
+- Added 15 automated tests (86 total) and extended browser smoke checks. No real AI execution or semantic inference.
+
 ## 0.5.0 — Architecture change review
 - Added structural revision review with human-review flags for approval, permission, assignment, backup, and dependency changes.
 - Added conservative impact tracing across both revision graphs, linked contract outcomes, bilingual interface, and JSON review export.

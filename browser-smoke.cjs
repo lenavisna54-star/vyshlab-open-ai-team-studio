@@ -40,7 +40,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.locator('[data-tab=review]').click();assert.match(await page.locator('#pane h2').innerText(),/Ревизия изменений архитектуры/);
     assert.match(await page.locator('.review-warning h3').innerText(),/Структурные изменения не обнаружены/);
     await page.locator('[data-tab=lab]').click();await page.locator('.lab-metrics').waitFor();assert.equal(await page.locator('.lab-metrics strong').first().innerText(),'10');
-    await page.locator('[data-tab=review]').click();const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,wider:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1&&!el.closest('.lab-scroll')).slice(0,15).map(el=>({tag:el.tagName,cls:String(el.className),right:Math.round(el.getBoundingClientRect().right)}))}));assert.ok(overflow.documentWidth<=overflow.viewport+1,JSON.stringify(overflow));
+    await page.locator('[data-tab=audit]').click();assert.match(await page.locator('#pane h2').innerText(),/Аудитор пробелов/);
+    await page.locator('#lang').click();assert.match(await page.locator('#pane h2').innerText(),/Contract gap auditor/);
+    assert.deepEqual(await page.locator('.audit-metrics strong').allTextContents(),['7','2','0','2','1/1','34']);
+    await page.locator('[data-audit-rule=backupRecovery] [data-audit-add]').click();await page.locator('#confirmDialog button[value=cancel]').click();await page.locator('#confirmDialog').waitFor({state:'hidden'});assert.equal(await page.locator('.audit-metrics strong').first().innerText(),'7');
+    await page.locator('[data-audit-rule=backupRecovery] [data-audit-add]').click();await page.locator('#confirmDialog button[value=confirm]').click();
+    await page.waitForFunction(()=>document.querySelector('.audit-metrics strong')?.textContent==='6');
+    assert.deepEqual(await page.locator('.audit-metrics strong').allTextContents(),['6','3','0','2','1/1','33']);
+    await page.locator('#auditFilter').selectOption('covered');assert.equal(await page.locator('[data-audit-rule=backupRecovery]').count(),1);assert.equal(await page.locator('[data-audit-add]').count(),0);
+    const auditDownload=page.waitForEvent('download');await page.locator('#auditExport').click();const auditFile=await auditDownload;
+    assert.equal(auditFile.suggestedFilename(),'team-contract-gap-audit.json');assert.equal(JSON.parse(fs.readFileSync(await auditFile.path(),'utf8')).summary.covered,3);
+    await page.reload();await page.locator('[data-tab=audit]').click();assert.equal(await page.locator('.audit-metrics strong').first().innerText(),'6');
+    const overflow=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,wider:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1&&!el.closest('.lab-scroll')).slice(0,15).map(el=>({tag:el.tagName,cls:String(el.className),right:Math.round(el.getBoundingClientRect().right)}))}));assert.ok(overflow.documentWidth<=overflow.viewport+1,JSON.stringify(overflow));
     assert.deepEqual(errors,[]);console.log('PASS UI smoke: '+width+'px');
    }finally{await context.close()}
   }
